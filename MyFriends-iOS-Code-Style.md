@@ -199,3 +199,23 @@ if (operation.isFinished) // Wrong
 * При именовании методов категории придерживаемся следующих правил:
     * public методы, в случае, если категория расширение стороннего класса, добавляем префикс проекта `- (void)mf_publicCategoryMethod`. Если же это расширение нашего класса, к которому мы имеем полноценный доступ и категорию используем для разбиения общей кодовой базы класса на более мелкие логически-свзанные модули6 то префикс не требуется.
     * private методы именуем согласно общему правилу
+
+### Enumeration
+* Для объявления перечисления используем NS_ENUM/NS_OPTIONS
+* Имена для перечислений задаем autocomplete-friendly, пусть и читаются не совсем по английски
+
+**Example:**
+``` objective-c
+typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
+     BMACollectionViewLayoutModeGrid,
+     BMACollectionViewLayoutModeFullscreen
+}
+```
+
+**Not:**
+``` objective-c
+typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
+     BMACollectionViewLayoutGridMode,
+     BMACollectionViewLayoutFullscreenMode
+}
+```
