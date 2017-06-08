@@ -1,28 +1,28 @@
 
-### Любой проект начинаем с добавления в репозиторий .gitignore
+## Любой проект начинаем с добавления в репозиторий .gitignore
 https://github.com/github/gitignore/blob/master/Objective-C.gitignore
 
 
-### Общие рекомендации по именованию свойств/методов/тп от Apple
+## Общие рекомендации по именованию свойств/методов/тп от Apple
 https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html
 
 
-### Работа с графическими ресурсами
+## Работа с графическими ресурсами
 Используем .assets  
 Предпочтение отдаем pdf  
 Придерживаемся правил именования, описанных по ссылке: https://github.com/dkhamsing/ios-asset-names
 
-### Форматирование кода
+## Форматирование кода
 Конкретные рекомендации по форматированию пока опустил, скорее всего для этих целей будем использовать [Uncrustify](https://github.com/benoitsan/BBUncrustifyPlugin-Xcode), дабы не терять на этом мотивацию и не превращаться в роботов ;-)
 
 
-## Code Style
+# Code Style
 За основу были взяты  
 https://github.com/badoo/objective-c-style-guide  
 https://github.com/github/objective-c-style-guide
 
 
-### Nullability
+## Nullability
 С Xcode 6.3 Apple внедрила [nullability annotation](https://developer.apple.com/swift/blog/?id=25) в Objective-C компилятор. Что позволяет на выходе получить более выразительное API и возможность "видеть" Objective-C код из Swift.
 
 ``` objective-c
@@ -63,7 +63,7 @@ NS_ASSUME_NONNULL_END
 **Важно:** аннотации показывают намерения, но не изменяют сгенерированный код, поэтому проверка на nil все равно нужна (в качестве примера, это передача через параметр блока с аннотацией nonull, в коде перед вызовом блока необходима проверка)
 
 
-### Dot-Notation Syntax
+## Dot-Notation Syntax
 Dot-Notation должен быть использован **всегда** для доступа и изменения свойств (в том числе внутри файла реализации, за исключением init методов, в них обращаемся к ivar'у). В остальных случаях используем Bracket-Notation.
 
 **For example:**
@@ -94,7 +94,7 @@ if (operation.isFinished) // Wrong
 ```
 
 
-### Declaration (общее)
+## Declaration
 * Не используем ivar'ы, если только есть необходимость изменить тип отличный от объявленного свойства. Например, свой-во объявлено, как `NSArray`, а в реализации необходимо использовать `NSMutableArray`
 * При объявлении свойств явно указывать все необходимые аттрибуты `nonatomic|atomic, strong|weak|copy|assign|unsafe_unretained`. При необходимости `nullable|nonull`, `readonly|readwrite`, `getter|setter`
 * Объявлять сво-во readonly, если устанавливается только однажды в init
@@ -103,11 +103,11 @@ if (operation.isFinished) // Wrong
 * ivar'ы должны начинаться с подчеркивания
 
 
-### Code width
+## Code width
 Предлагаю не ограничивать ширину кода. Но естественно в пределах разумного. Стараемся форматировать код красиво, там где необходимо с переносами, дополнительными табами и тп. Используем свои решения ;)
 
 
-### Code Organisation
+## Code Organisation
 Для разбиения кода внутри класса используем `#pragma mark`. Так же стараемся придерживаться порядка #pragma mark'ов. Ниже в примере pragma mark'и указаны в предпочтительном порядке
 
 ``` objective-c
@@ -189,7 +189,7 @@ if (operation.isFinished) // Wrong
 **Желательно:** после pragma mark'а одна пустая строка до метода, между логическими блоками pragma mark 4 пустые строки
 
 
-### Naming
+## Naming
 * При именовании класса придерживаемся следующего правила <project_prefix><class_name> (`MFClass`)
 * При именовании категории - Class+<project_prefix><category_name> ('NSObject+MFMethods')
 * При именовании файлов класса придерживаемся следующих правил:
@@ -203,7 +203,7 @@ if (operation.isFinished) // Wrong
     * public методы, в случае, если категория расширение стороннего класса, добавляем префикс проекта `- (void)mf_publicCategoryMethod`. Если же это расширение нашего класса, к которому мы имеем полноценный доступ и категорию используем для разбиения общей кодовой базы класса на более мелкие логически-свзанные модули6 то префикс не требуется.
     * private методы именуем согласно общему правилу
 
-### Enumeration
+## Enumeration
 * Для объявления перечисления используем NS_ENUM/NS_OPTIONS
 * Имена для перечислений задаем autocomplete-friendly, пусть и читаются не совсем по английски
 
@@ -223,19 +223,19 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 }
 ```
 
-### Constants
+## Constants
 * При объявлении констант придерживаемся следующих правил:
     * используем const вместо #define
     * если область видимости константы в пределах файла, имя начинается с префикса **k** (`kMaxWidhtCell`)
     * если область видимости проект (объявляем константу в заголовочном файле), во-первых используем extern, во-вторых придерживаемся именования <class_name><constant_name> (`MFClassNameConstantName`)
 
 
-### Comments
+## Comments
 Оставленный комментарий должен содержать ответ на вопрос **почему** данный кусок кода что-то делает.
 А в идеале комментариев совсем быть не должно ;) Код должен быть самодокументируемым. Нет смысла писать имя  автора комментария, даты и тп. Неиспользуемый код нет необходимости оставлять с коомментарием "пока не используется", просто удаляем. В случае необходимости вернуть, git в помощь.
 Если блок кода получается достаточно сложным для понимания, в первую очередь надо постараться разбить его на вызов более мелких методов с понятными именами, и уж если не помогло оставить поясняющий комментарий.
 
-### Header Documentation
+## Header Documentation
 Документацию класса пишем в заголовочном файле в стиле пригодном для Doxygen/AppleDoc. Пишем для методов и свойств.  
 
 **Example:**
@@ -252,7 +252,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
                      scheduledOperationsSearchService:(id<BMAGenericSearchServiceProtocol>)searchService;
 ```
 
-### Blocks
+## Blocks
 Во избежании retain cycle предлагаю всегда использовать конструкцию [@weakify/@strongify](http://aceontech.com/objc/ios/2014/01/10/weakify-a-more-elegant-solution-to-weakself.html). Исключения составляют случаи, когда целенаправленно не хотим захватывать self в блоке (используем weakSelf внутри блока)  
 
 **Example:**
@@ -278,7 +278,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 }];
 ```
 
-### Singletons
+## Singletons
 Вообщем избегаем их использоваем, отдаем предпочтение Dependency Injection. При создании синглтона необходимо использовать thread-safe паттерн:
   
 **Example:**
@@ -295,7 +295,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 }
 ```
 
-### XCode Project
+## XCode Project
 * Настроить использование пробелов по 4 для tab и indent
 * Задать Class Prefix и Organization принятые на проекте
 * Настроить человекопонятное имя автора
