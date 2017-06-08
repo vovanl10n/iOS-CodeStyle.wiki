@@ -57,20 +57,30 @@ NS_ASSUME_NONNULL_END
 ### Dot-Notation Syntax
 Dot-Notation должен быть использован **всегда** для доступа и изменения свойств. В остальных случаях используем Bracket-Notation.
 
-For example:
+**For example:**
 ``` objective-c
 view.backgroundColor = [UIColor orangeColor];
 [UIApplication sharedApplication].delegate;
-[array count];
 ```
 
-Not:
+**Not:**
 ``` objective-c
 [view setBackgroundColor:[UIColor orangeColor]];
 UIApplication.sharedApplication.delegate;
-array.count;
 ```
 
 Dot-Notation не используем для доступа к методам, Objective-C дает такую возможность, но это всего лишь синтаксический сахар.
 
+**Example. Not allowed:**
+``` objective-c
+UIApplication *application = UIApplication.sharedApplication
+```
+
+Bracket-Notation также используем для getter методов
+``` objective-c
+@property (getter=isFinished) BOOL finished;
+if ([operation isFinished]) // Correct
+if (operation.finished) // Correct
+if (operation.isFinished) // Wrong
+```
 
