@@ -272,3 +272,25 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
     [self updateScrollIndicatorInsets];
 }];
 ```
+
+### Singletons
+Вообщем избегаем их использоваем, отдаем предпочтение Dependency Injection. При создании синглтона необходимо использовать thread-safe паттерн:
+**Example:**
+``` objective-c
++ (instancetype)sharedInstance {
+   static id sharedInstance = nil;
+
+   static dispatch_once_t onceToken;
+   dispatch_once(&onceToken, ^{
+      sharedInstance = [[self alloc] init];
+   });
+
+   return sharedInstance;
+}
+```
+
+### XCode Project
+* Настроить использование пробелов по 4 для tab и indent
+* Задать Class Prefix и Organization принятые на проекте
+* Настроить человекопонятное имя автора
+* В Build Settings включить [additional warnings](http://boredzo.org/blog/archives/2009-11-07/warnings). Если понадобится игнорировать какие-либо используем [Clang's pragma feature](http://clang.llvm.org/docs/UsersManual.html#controlling-diagnostics-via-pragmas) Возможно будет полезным включении настройки "Treat Warnings as Errors", но это не всегда возможно и порой вносит дополнительную сложность. 
