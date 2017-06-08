@@ -16,7 +16,7 @@ https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Codin
 ### Nullability
 С Xcode 6.3 Apple внедрила [nullability annotation](https://developer.apple.com/swift/blog/?id=25) в Objective-C компилятор. Что позволяет на выходе получить более выразительное API и возможность "видеть" Objective-C код из Swift.
 
-```
+``` objective-c
 // MyClass.h
 
 NS_ASSUME_NONNULL_BEGIN
@@ -51,6 +51,26 @@ NS_ASSUME_NONNULL_END
 //
 @end
 ```
-Важно: аннотации показывают намерения, но не изменяют сгенерированный код, поэтому проверка на nil все равно нужна (в качестве примера, это передача через параметр блока с аннотацией nonull, в коде перед вызовом блока необходима проверка)
+**Важно:** аннотации показывают намерения, но не изменяют сгенерированный код, поэтому проверка на nil все равно нужна (в качестве примера, это передача через параметр блока с аннотацией nonull, в коде перед вызовом блока необходима проверка)
+
+
+### Dot-Notation Syntax
+Dot-Notation должен быть использован **всегда** для доступа и изменения свойств. В остальных случаях используем Bracket-Notation.
+
+For example:
+``` objective-c
+view.backgroundColor = [UIColor orangeColor];
+[UIApplication sharedApplication].delegate;
+[array count];
+```
+
+Not:
+``` objective-c
+[view setBackgroundColor:[UIColor orangeColor]];
+UIApplication.sharedApplication.delegate;
+array.count;
+```
+
+Dot-Notation не используем для доступа к методам, Objective-C дает такую возможность, но это всего лишь синтаксический сахар.
 
 
