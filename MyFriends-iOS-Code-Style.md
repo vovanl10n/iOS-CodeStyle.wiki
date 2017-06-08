@@ -176,3 +176,5 @@ if (operation.isFinished) // Wrong
 #pragma mark - UITableViewDataSource
 #pragma mark - UITableViewDelegate
 ```
+
+**Желательно:** после pragma mark'а одна пустая строка до метода, между логическими блоками pragma mark 4 пустые строки
