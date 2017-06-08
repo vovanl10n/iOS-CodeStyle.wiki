@@ -233,7 +233,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 Если блок кода получается достаточно сложным для понимания, в первую очередь надо постараться разбить его на вызов более мелких методов с понятными именами, и уж если не помогло оставить поясняющий комментарий.
 
 ### Header Documentation
-Документацию класса пишем в заголовочном файле в стиле пригодном для Doxygen/AppleDoc. Пишем для методов и свойств.
+Документацию класса пишем в заголовочном файле в стиле пригодном для Doxygen/AppleDoc. Пишем для методов и свойств.  
 **Example:**
 ``` objective-c
 /**
@@ -249,7 +249,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 ```
 
 ### Blocks
-Во избежании retain cycle предлагаю всегда использовать конструкцию [@weakify/@strongify](http://aceontech.com/objc/ios/2014/01/10/weakify-a-more-elegant-solution-to-weakself.html). Исключения составляют случаи, когда целенаправленно не хотим захватывать self в блоке (используем weakSelf внутри блока)
+Во избежании retain cycle предлагаю всегда использовать конструкцию [@weakify/@strongify](http://aceontech.com/objc/ios/2014/01/10/weakify-a-more-elegant-solution-to-weakself.html). Исключения составляют случаи, когда целенаправленно не хотим захватывать self в блоке (используем weakSelf внутри блока)  
 **Example:**
 ``` objective-c
 // Always use weak reference to self, even if it will not cause a retain cycle
@@ -274,7 +274,7 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 ```
 
 ### Singletons
-Вообщем избегаем их использоваем, отдаем предпочтение Dependency Injection. При создании синглтона необходимо использовать thread-safe паттерн:
+Вообщем избегаем их использоваем, отдаем предпочтение Dependency Injection. При создании синглтона необходимо использовать thread-safe паттерн:  
 **Example:**
 ``` objective-c
 + (instancetype)sharedInstance {
