@@ -15,7 +15,7 @@ https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Codin
 
 ## Code Style
 За основу были взяты
-https://github.com/badoo/objective-c-style-guide
+https://github.com/badoo/objective-c-style-guide  
 https://github.com/github/objective-c-style-guide
 
 
