@@ -13,6 +13,12 @@ https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Codin
 Придерживаемся правил именования, описанных по ссылке: https://github.com/dkhamsing/ios-asset-names
 
 
+## Code Style
+За основу были взяты
+https://github.com/badoo/objective-c-style-guide
+https://github.com/github/objective-c-style-guide
+
+
 ### Nullability
 С Xcode 6.3 Apple внедрила [nullability annotation](https://developer.apple.com/swift/blog/?id=25) в Objective-C компилятор. Что позволяет на выходе получить более выразительное API и возможность "видеть" Objective-C код из Swift.
 
