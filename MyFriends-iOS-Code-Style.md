@@ -228,3 +228,47 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 
 
 ### Comments
+Оставленный комментарий должен содержать ответ на вопрос **почему** данный кусок кода что-то делает.
+А в идеале комментариев совсем быть не должно ;) Код должен быть самодокументируемым. Нет смысла писать имя  автора комментария, даты и тп. Неиспользуемый код нет необходимости оставлять с коомментарием "пока не используется", просто удаляем. В случае необходимости вернуть, git в помощь.
+Если блок кода получается достаточно сложным для понимания, в первую очередь надо постараться разбить его на вызов более мелких методов с понятными именами, и уж если не помогло оставить поясняющий комментарий.
+
+### Header Documentation
+Документацию класса пишем в заголовочном файле в стиле пригодном для Doxygen/AppleDoc. Пишем для методов и свойств.
+**Example:**
+``` objective-c
+/**
+ *  Designated initializer.
+ *
+ *  @param  repository  The repository for CRUD operations.
+ *  @param  searchService The search service used to query the repository.
+ *
+ *  @return A BMAScheduledOperationsProcessor object.
+ */
+- (instancetype)initWithScheduledOperationsRepository:(id<BMAGenericUGCRepositoryProtocol>)repository
+                     scheduledOperationsSearchService:(id<BMAGenericSearchServiceProtocol>)searchService;
+```
+
+### Blocks
+Во избежании retain cycle предлагаю всегда использовать конструкцию [@weakify/@strongify](http://aceontech.com/objc/ios/2014/01/10/weakify-a-more-elegant-solution-to-weakself.html). Исключения составляют случаи, когда целенаправленно не хотим захватывать self в блоке (используем weakSelf внутри блока)
+**Example:**
+``` objective-c
+// Always use weak reference to self, even if it will not cause a retain cycle
+@weakify(self);
+[UIView animateWithDuration:(animated ? 0.2 : 0.0) animations:^{
+    @strongify(self);
+    self.inputView.hidden = hidden;
+    self.inputView.userInteractionEnabled = !hidden;
+    [self updateTableViewContentInsets];
+    [self updateScrollIndicatorInsets];
+}];
+```
+
+**Never:**
+``` objective-c
+[UIView animateWithDuration:(animated ? 0.2 : 0.0) animations:^{
+    self.inputView.hidden = hidden;
+    self.inputView.userInteractionEnabled = !hidden;
+    [self updateTableViewContentInsets];
+    [self updateScrollIndicatorInsets];
+}];
+```
