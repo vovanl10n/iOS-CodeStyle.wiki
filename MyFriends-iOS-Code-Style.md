@@ -86,12 +86,93 @@ if (operation.isFinished) // Wrong
 
 
 ### Declaration (общее)
-* Не используем ivar'ы, если только есть необходимость изменить тип отличный от объявленного свойства. Например, свой-во объявлено, как NSArray, а в реализации необходимо использовать NSMutableArray
-* При объявлении свойств явно указывать все необходимые аттрибуты nonatomic|atomic, strong|weak|copy|assign|unsafe_unretained. При необходимости nullable|nonull, readonly|readwrite, getter|setter
+* Не используем ivar'ы, если только есть необходимость изменить тип отличный от объявленного свойства. Например, свой-во объявлено, как `NSArray`, а в реализации необходимо использовать `NSMutableArray`
+* При объявлении свойств явно указывать все необходимые аттрибуты `nonatomic|atomic, strong|weak|copy|assign|unsafe_unretained`. При необходимости `nullable|nonull`, `readonly|readwrite`, `getter|setter`
 * Объявлять сво-во readonly, если устанавливается только однажды в init
-* Не использовать @synthesize явно, если компилятор того не требует
+* Не использовать `@synthesize` явно, если компилятор того не требует
 * Если в сабклассе необходимо переопределить тип свойства (при условии, что новый тип является наследником старого, в случае с протоколами, новый тип должен наследовать все протоколы от старого), объявляем свойство с аналогичным именем и новым типом, в файле реализации используем директиву @dynamic для данного свойства.
 * ivar'ы должны начинаться с подчеркивания
 
 
+### Code width
+Предлагаю не ограничивать ширину кода. Но естественно в пределах разумного. Стараемся форматировать код красиво, там где необходимо с переносами, дополнительными табами и тп. Используем свои решения ;)
 
+
+### Code Organisation
+Для разбиения кода внутри класса используем `#pragma mark`. Так же стараемся придерживаться порядка #pragma mark'ов. Ниже в примере pragma mark'и указаны в предпочтительном порядке
+
+``` objective-c
+#pragma mark - Init
+
+- (instancetype)init {}
+- (void)dealloc {}
+
+
+
+#pragma mark - NSCopying
+
+- (id)copyWithZone:(NSZone *)zone {}
+
+
+
+
+#pragma mark - NSObject
+
+- (NSString *)description {}
+
+
+
+
+#pragma mark - Lifecycle View Controller
+
+- (void)viewDidLoad {}
+- (void)viewWillAppear:(BOOL)animated {}
+- (void)didReceiveMemoryWarning {}
+
+
+
+
+#pragma mark - Layout
+
+- (void)layoutSubview {}
+- (void)viewDidLayoutSubview {}
+
+
+
+
+#pragma mark - IBActions
+
+- (IBAction)submitData:(id)sender {}
+
+
+
+
+#pragma mark - Setters & Getters
+
+- (void)setCustomProperty:(id)value {}
+- (id)customProperty {}
+
+
+
+
+#pragma mark - Public
+
+- (void)publicMethod {}
+
+
+
+
+#pragma mark - Private
+
+- (void)privateMethod {}
+
+
+
+
+#pragma mark - Helpers
+#pragma mark - Custom Pragma Marks
+#pragma mark - Protocol conformance
+#pragma mark - UITextFieldDelegate
+#pragma mark - UITableViewDataSource
+#pragma mark - UITableViewDelegate
+```
