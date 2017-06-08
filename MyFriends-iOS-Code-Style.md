@@ -12,6 +12,9 @@ https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/Codin
 Предпочтение отдаем pdf  
 Придерживаемся правил именования, описанных по ссылке: https://github.com/dkhamsing/ios-asset-names
 
+### Форматирование кода
+Конкретные рекомендации по форматированию пока опустил, скорее всего для этих целей будем использовать [Uncrustify](https://github.com/benoitsan/BBUncrustifyPlugin-Xcode), дабы не терять на этом мотивацию и не превращаться в роботов ;-)
+
 
 ## Code Style
 За основу были взяты  
