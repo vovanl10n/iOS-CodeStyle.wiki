@@ -206,16 +206,25 @@ if (operation.isFinished) // Wrong
 
 **Example:**
 ``` objective-c
-typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
-     BMACollectionViewLayoutModeGrid,
-     BMACollectionViewLayoutModeFullscreen
+typedef NS_ENUM(MFCollectionViewLayoutMode, NSUInteger) {
+     MFCollectionViewLayoutModeGrid,
+     MFCollectionViewLayoutModeFullscreen
 }
 ```
 
 **Not:**
 ``` objective-c
 typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
-     BMACollectionViewLayoutGridMode,
-     BMACollectionViewLayoutFullscreenMode
+     MFCollectionViewLayoutGridMode,
+     MFCollectionViewLayoutFullscreenMode
 }
 ```
+
+### Constants
+* При объявлении констант придерживаемся следующих правил:
+    * используем const вместо #define
+    * если область видимости константы в пределах файла, имя начинается с префикса **k** (`kMaxWidhtCell`)
+    * если область видимости проект (объявляем константу в заголовочном файле), во-первых используем extern, во-вторых придерживаемся именования <class_name><constant_name> (`MFClassNameConstantName`)
+
+
+### Comments
