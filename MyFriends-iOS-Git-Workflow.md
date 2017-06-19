@@ -38,9 +38,9 @@
 
 # Тимсити
 
-`INTERNAL (dev, lb1, prod)` - собирает код из ветки `dev`
-`QA (lb1, push lb1, prod)` - собирает код из `release` ветки. Релизная ветка задается в `Project Settings -> VCS Root -> release-branch`. Так же необходимо изменить переменную окружения `Project Settings -> Parameters -> RELEASE_IPHONE_VERSION`
-`APPSTORE` - собирает код из `master`. Сборка происходит после успешного завершения тестирования отделом QA и мержем соответствующей `release` ветки в `master`
+`INTERNAL (dev, lb1, prod)` - собирает код из ветки `dev`   
+`QA (lb1, push lb1, prod)` - собирает код из `release` ветки. Релизная ветка задается в `Project Settings -> VCS Root -> release-branch`. Так же необходимо изменить переменную окружения `Project Settings -> Parameters -> RELEASE_IPHONE_VERSION`   
+`APPSTORE` - собирает код из `master`. Сборка происходит после успешного завершения тестирования отделом QA и мержем соответствующей `release` ветки в `master`   
 
 
 # Код-ревью
