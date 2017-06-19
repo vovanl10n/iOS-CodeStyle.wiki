@@ -51,6 +51,6 @@
 
 
 # Полезные материалы:
-https://habrahabr.ru/company/avito/blog/330846/
-https://datasift.github.io/gitflow/IntroducingGitFlow.html
-http://drewfradette.ca/a-simpler-successful-git-branching-model/
+* https://habrahabr.ru/company/avito/blog/330846/
+* https://datasift.github.io/gitflow/IntroducingGitFlow.html
+* http://drewfradette.ca/a-simpler-successful-git-branching-model/
