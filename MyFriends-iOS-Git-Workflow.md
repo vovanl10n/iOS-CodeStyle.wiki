@@ -5,13 +5,6 @@
 `tags` - тегируем релизные сборки, обычно тег ставится на мастере   
 
 
-# Код-ревью
-
-* В качестве интерфейса код-ревью мы используем механизм [пулл-реквестов гитхаба](https://help.github.com/articles/merging-a-pull-request/)
-* При проведении код-ревью следим за соблюдением рекомендаций [нашего код-стайла](https://github.com/vovanl10n/iOS-CodeStyle/wiki/MyFriends-iOS-Code-Style)
-* Перед созданием пуллреквеста необходимо прогнать файлы через Uncrustify. _**Обсудить!!! Подготовить конфигурационный файл!!!**_
-
-
 # Feature mode
 
 1. Создаем `feature` ветку от `dev` c именем `feature/<redmine_task_id>_<feature_name>`. Пример: `feature/89604_join_social_networks`
@@ -37,20 +30,27 @@
 7. Коммит для обоих мержей вида: Merge release/v1.4.3 to master
 
 
-Hotfix mode
+# Hotfix mode
 
-1. Создаем ветку от master с именем hotfix/v<next_version_appstore> (hotfixes/v1.4.3.1)
-2. Далее шаги 2-7 из пункта Release mode
-
-
-
-Тимсити
-
-INTERNAL (dev, lb1, prod) - собирает код из ветки dev
-QA (lb1, push lb1, prod) - собирает код из release ветки. Релизная ветка задается в Project Settings -> VCS Root -> release-branch. Так же  желательно изменить переменную окружения Project Settings -> Parameters -> RELEASE_IPHONE_VERSION
-APPSTORE - собирает код из master. Сборка происходит после успешного завершения тестирования отделом QA и мержем соотвествющей release ветки в master
+1. Создаем ветку от `master` с именем `hotfix/v<next_version_appstore>` (`hotfixes/v1.4.3.1`)
+2. Далее шаги 2-7 из пункта **Release mode**
 
 
+# Тимсити
 
-Полезные материалы:
+`INTERNAL (dev, lb1, prod)` - собирает код из ветки `dev`
+`QA (lb1, push lb1, prod)` - собирает код из `release` ветки. Релизная ветка задается в `Project Settings -> VCS Root -> release-branch`. Так же необходимо изменить переменную окружения `Project Settings -> Parameters -> RELEASE_IPHONE_VERSION`
+`APPSTORE` - собирает код из `master`. Сборка происходит после успешного завершения тестирования отделом QA и мержем соответствующей `release` ветки в `master`
+
+
+# Код-ревью
+
+* В качестве интерфейса код-ревью мы используем механизм [пулл-реквестов гитхаба](https://help.github.com/articles/merging-a-pull-request/)
+* При проведении код-ревью следим за соблюдением рекомендаций [нашего код-стайла](https://github.com/vovanl10n/iOS-CodeStyle/wiki/MyFriends-iOS-Code-Style)
+* Перед созданием пуллреквеста необходимо прогнать файлы через Uncrustify. _**Обсудить!!! Подготовить конфигурационный файл!!!**_
+
+
+# Полезные материалы:
 https://habrahabr.ru/company/avito/blog/330846/
+https://datasift.github.io/gitflow/IntroducingGitFlow.html
+http://drewfradette.ca/a-simpler-successful-git-branching-model/
