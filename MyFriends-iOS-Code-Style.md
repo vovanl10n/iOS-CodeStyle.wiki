@@ -188,6 +188,22 @@ if (operation.isFinished) // Wrong
 
 **Желательно:** после pragma mark'а одна пустая строка до метода, между логическими блоками pragma mark 4 пустые строки
 
+Порядок pragma mark'ов согласно приоритетов:
+``` objective-c
+#pragma mark - Init
+#pragma mark - NSCopying
+#pragma mark - NSObject
+#pragma mark - Lifecycle View Controller
+#pragma mark - Layout
+#pragma mark - IBActions
+#pragma mark - Setters & Getters
+#pragma mark - Public
+#pragma mark - Private
+#pragma mark - Helpers
+#pragma mark - Custom Pragma Marks
+#pragma mark - Protocol conformance
+```
+
 
 ## Naming
 * При именовании класса придерживаемся следующего правила <project_prefix><class_name> (`MFClass`)
