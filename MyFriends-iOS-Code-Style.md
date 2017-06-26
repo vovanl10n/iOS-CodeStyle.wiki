@@ -298,22 +298,6 @@ typedef NS_ENUM(BMACollectionViewLayoutMode, NSUInteger) {
 }];
 ```
 
-## Singletons
-Вообщем избегаем их использоваем, отдаем предпочтение Dependency Injection. При создании синглтона необходимо использовать thread-safe паттерн:
-  
-**Example:**
-``` objective-c
-+ (instancetype)sharedInstance {
-   static id sharedInstance = nil;
-
-   static dispatch_once_t onceToken;
-   dispatch_once(&onceToken, ^{
-      sharedInstance = [[self alloc] init];
-   });
-
-   return sharedInstance;
-}
-```
 
 ## XCode Project
 * Настроить использование пробелов по 4 для tab и indent
