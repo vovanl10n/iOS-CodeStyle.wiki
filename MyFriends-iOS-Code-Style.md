@@ -196,6 +196,7 @@ if (operation.isFinished) // Wrong
 #pragma mark - Lifecycle View Controller
 #pragma mark - Layout
 #pragma mark - IBActions
+#pragma mark - Notification Handlers
 #pragma mark - Setters & Getters
 #pragma mark - Public
 #pragma mark - Private
