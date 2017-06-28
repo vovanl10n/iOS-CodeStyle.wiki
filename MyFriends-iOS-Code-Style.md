@@ -101,7 +101,7 @@ if (operation.isFinished) // Wrong
     * `nonatomic|atomic`
     * `weak|strong|copy|retain|unsafe_unretained`
     * `readonly|readwrite`
-    * `nullability`
+    * `nullable|nonull`
     * `getter|setter`
 * Объявлять сво-во readonly, если устанавливается только однажды в init
 * Не использовать `@synthesize` явно, если компилятор того не требует
