@@ -98,11 +98,11 @@ if (operation.isFinished) // Wrong
 * Не используем ivar'ы, если только есть необходимость изменить тип отличный от объявленного свойства. Например, свой-во объявлено, как `NSArray`, а в реализации необходимо использовать `NSMutableArray`
 * При объявлении свойств явно указывать все необходимые аттрибуты `nonatomic|atomic, strong|weak|copy|assign|unsafe_unretained`. При необходимости `nullable|nonull`, `readonly|readwrite`, `getter|setter`
 * Придерживаемся одинакового порядка аттрибутов у свойства:
-    * nonatomic|atomic
-    * weak|strong|copy|retain|unsafe_unretained
-    * readonly|readwrite
-    * nullability
-    * getter|setter
+    * `nonatomic|atomic`
+    * `weak|strong|copy|retain|unsafe_unretained`
+    * `readonly|readwrite`
+    * `nullability`
+    * `getter|setter`
 * Объявлять сво-во readonly, если устанавливается только однажды в init
 * Не использовать `@synthesize` явно, если компилятор того не требует
 * Если в сабклассе необходимо переопределить тип свойства (при условии, что новый тип является наследником старого, в случае с протоколами, новый тип должен наследовать все протоколы от старого), объявляем свойство с аналогичным именем и новым типом, в файле реализации используем директиву `@dynamic` для данного свойства.
